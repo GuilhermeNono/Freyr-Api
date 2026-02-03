@@ -36,7 +36,7 @@ It provides a robust backend to control stock levels, track expiration dates, ma
 
 Freyr is designed with **scalability and maintainability** in mind, following modern backend best practices:
 
-* Clean Architecture principles
+* Vertical Slicing principles
 * Clear separation of concerns
 * Domain-driven design friendly
 * Ready for future integrations
