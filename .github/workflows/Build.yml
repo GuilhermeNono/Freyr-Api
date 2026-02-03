@@ -1,0 +1,50 @@
+﻿name: Deployment Pipeline
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Login into Docker Hub
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build Docker image
+        run: |
+          docker build -f ./src/Freyr.Api/Dockerfile . -t ${{ secrets.DOCKERHUB_REPO_OWNER }}/${{ secrets.DOCKERHUB_REPO_NAME }}:${{ github.sha }}
+
+      - name: Push Docker image
+        run: |
+          docker push ${{ secrets.DOCKERHUB_REPO_OWNER }}/${{ secrets.DOCKERHUB_REPO_NAME }}:${{ github.sha }}
+
+      - name: Deploy on VM (Docker Compose)
+        uses: appleboy/ssh-action@v1.0.0
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          DB_CONN: ${{ secrets.DB_CONNECTION }}
+          MEDIATR_KEY: ${{ secrets.MEDIATR_KEY }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_KEY }}
+          envs: IMAGE_TAG,DB_CONN,MEDIATR_KEY
+          script: |
+            cd /opt/freyr
+            
+            echo "IMAGE_TAG=$IMAGE_TAG" > .env-ci
+            echo "ConnectionStrings__DefaultConnection=$DB_CONN" >> .env-ci
+            echo "MediaTrConfiguration__Key=$MEDIATR_KEY" >> .env-ci
+            
+            export IMAGE_TAG=${{ github.sha }}
+            
+            docker compose pull api
+            docker compose up -d

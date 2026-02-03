@@ -1,0 +1,21 @@
+﻿services:
+  freyr:
+    image: freyr
+    build:
+      context: .
+      dockerfile: src/Freyr.Api/Dockerfile
+    depends_on:
+      - database
+
+  database:
+    image: postgres:latest
+    environment:
+      - POSTGRES_USER=Nono
+      - POSTGRES_PASSWORD=Guilherme123@
+      - POSTGRES_DB=freyr_prod
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+volumes:
+  db-data:

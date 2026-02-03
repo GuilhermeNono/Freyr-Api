@@ -1,0 +1,23 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Freyr.Api/Freyr.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Freyr.Identity.Domain/Freyr.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/Freyr.Identity.Infrastructure/Freyr.Identity.Infrastructure.csproj" />
+    <Project Path="src/Modules/Identity/Freyr.Identity.Feature/Freyr.Identity.Feature.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="compose.yaml" />
+  </Folder>
+  <Folder Name="/src/Modules/Stock/">
+    <Project Path="src/Modules/Stock/Freyr.Stock.Domain/Freyr.Stock.Domain.csproj" />
+    <Project Path="src/Modules/Stock/Freyr.Stock.Feature/Freyr.Stock.Feature.csproj" />
+    <Project Path="src/Modules/Stock/Freyr.Stock.Infrastructure/Freyr.Stock.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Freyr.Shared.Infrastructure/Freyr.Shared.Infrastructure.csproj" />
+    <Project Path="src/Shared/Freyr.Shared.Kernel/Freyr.Shared.Kernel.csproj" />
+  </Folder>
+</Solution>
